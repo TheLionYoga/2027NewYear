@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sunday Morning in 2027</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Playfair Display, Plus Jakarta Sans & Caveat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind Theme Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            rosequartz: '#F7CAC9',
+            serenity: '#92A8D1',
+            cream: '#FFFDF9',
+            charcoal: '#3B373B',
+            softgold: '#E8D5B7',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+            hand: ['"Caveat"', 'cursive'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 12% 14%, rgba(247, 202, 201, 0.42) 0%, transparent 45%),
+        radial-gradient(circle at 88% 12%, rgba(146, 168, 209, 0.36) 0%, transparent 45%),
+        radial-gradient(circle at 82% 86%, rgba(247, 202, 201, 0.30) 0%, transparent 42%),
+        #FFFDF9;
+      color: #3B373B;
+      overflow-x: hidden;
+    }
+
+    /* Glassmorphism surface */
+    .glass-card {
+      background: rgba(255, 253, 249, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow:
+        0 18px 40px -20px rgba(146, 168, 209, 0.35),
+        0 6px 18px -10px rgba(247, 202, 201, 0.35);
+    }
+
+    /* Soft Welcome Gate Overlay */
+    #welcome-gate {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(247, 202, 201, 0.58) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(146, 168, 209, 0.58) 0%, transparent 50%),
+        rgba(255, 253, 249, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+
+    #welcome-gate.gate-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Flip-clock card aesthetic */
+    .flip-digit {
+      position: relative;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 250, 247, 0.96) 50%, rgba(247, 242, 245, 0.96) 100%);
+      border: 1px solid rgba(146, 168, 209, 0.25);
+      box-shadow: 0 10px 24px -10px rgba(59, 55, 59, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      transition: transform 0.25s ease;
+    }
+
+    .flip-digit::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 1px;
+      background: rgba(146, 168, 209, 0.22);
+    }
+
+    .flip-digit:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Ambient Floating Sparkles & Petals */
+    .ambient-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .floating-particle {
+      position: absolute;
+      bottom: -24px;
+      border-radius: 9999px;
+      opacity: 0;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+      12% { opacity: 0.7; }
+      85% { opacity: 0.45; }
+      100% { transform: translateY(-110vh) translateX(28px) rotate(180deg); opacity: 0; }
+    }
+
+    /* Vinyl spin animation */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .vinyl-spin {
+      animation: spinSlow 14s linear infinite;
+    }
+
+    .vinyl-paused {
+      animation-play-state: paused;
+    }
+
+    /* Envelope animation */
+    .envelope-flap {
+      transform-origin: top center;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .envelope-open .envelope-flap {
+      transform: rotateX(180deg);
+    }
+
+    .envelope-seal {
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+
+    .envelope-open .envelope-seal {
+      transform: translate(-50%, -50%) scale(0.5);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Typewriter cursor */
+    .type-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.05em;
+      background-color: #92A8D1;
+      vertical-align: -0.15em;
+      margin-left: 2px;
+      animation: blink 0.9s step-end infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* Claimable coupon card + stamp animation */
+    .coupon-card {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .coupon-card:hover:not(.claimed) {
+      transform: translateY(-3px);
+      border-color: rgba(146, 168, 209, 0.7);
+    }
+
+    .coupon-card.claimed {
+      background: linear-gradient(135deg, rgba(247, 202, 201, 0.24), rgba(146, 168, 209, 0.22));
+      border-color: rgba(146, 168, 209, 0.55);
+    }
+
+    @keyframes stampPop {
+      0% { transform: scale(2) rotate(-18deg); opacity: 0; }
+      60% { transform: scale(0.95) rotate(-8deg); opacity: 1; }
+      100% { transform: scale(1) rotate(-10deg); opacity: 0.92; }
+    }
+
+    .stamp-badge {
+      animation: stampPop 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Confetti canvas overlay */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* Floating hearts/sparkles burst from envelope */
+    .burst-item {
+      position: fixed;
+      pointer-events: none;
+      z-index: 55;
+      animation: burstFloat 1.6s ease-out forwards;
+    }
+
+    @keyframes burstFloat {
+      0% { transform: translate(0, 0) scale(0.7); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(1.2); opacity: 0; }
+    }
+
+    /* Toast notification */
+    #toast {
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased text-charcoal min-h-screen relative">
+  <!-- Ambient Floating Sparkles & Petals -->
+  <div class="ambient-layer" id="ambient-layer" aria-hidden="true"></div>
+
+  <!-- Pastel Confetti Canvas -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Soft Welcome Gate Overlay (Enables Autoplay with Sound) -->
+  <div
+    id="welcome-gate"
+    class="fixed inset-0 z-50 flex items-center justify-center px-5"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="welcome-title"
+  >
+    <div class="glass-card max-w-md w-full rounded-3xl p-8 sm:p-10 text-center space-y-6 border border-white">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 text-xs font-medium text-charcoal/75 border border-rosequartz/40">
+        <span class="w-2 h-2 rounded-full bg-rosequartz"></span>
+        <span>Sunday Morning in 2027</span>
+        <span class="w-2 h-2 rounded-full bg-serenity"></span>
+      </div>
+
+      <div class="space-y-2">
+        <p class="font-hand text-2xl sm:text-3xl text-[#6E89BD]">A gentle note for you</p>
+        <h1 id="welcome-title" class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal leading-tight">
+          Happy New Year <span class="italic bg-gradient-to-r from-[#D48C8A] to-[#6E89BD] bg-clip-text text-transparent">2027</span>
+        </h1>
+        <p class="text-sm text-charcoal/70 leading-relaxed pt-1">
+          Siapkan suasana santai sebentar. Ketuk tombol di bawah untuk membuka ucapan kecil ini sambil memutar lagu akustik favorit.
+        </p>
+      </div>
+
+      <div class="space-y-3 pt-1">
+        <button
+          id="open-gate-btn"
+          type="button"
+          class="w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-[#E6B2B1] to-[#92A8D1] text-white font-semibold text-sm sm:text-base shadow-lg hover:shadow-xl hover:brightness-105 active:scale-95 transition cursor-pointer"
+        >
+          Buka Ucapan &amp; Putar Lagu ♪
+        </button>
+        <button
+          id="open-silent-btn"
+          type="button"
+          class="text-xs font-medium text-charcoal/55 hover:text-charcoal underline underline-offset-4 cursor-pointer"
+        >
+          Masuk tanpa suara dulu
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content Wrapper -->
+  <main class="relative z-10 max-w-2xl mx-auto px-5 sm:px-6 pt-12 pb-28 space-y-12 sm:space-y-16">
+
+    <!-- 1. Hero Section & Flip-Clock Countdown 2027 -->
+    <section class="text-center space-y-7">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card text-xs sm:text-sm font-medium tracking-wide text-charcoal/80">
+        <span class="inline-block w-2 h-2 rounded-full bg-rosequartz"></span>
+        <span>A Little Note for 2027 · Sunday Morning Edition</span>
+        <span class="inline-block w-2 h-2 rounded-full bg-serenity"></span>
+      </div>
+
+      <div class="space-y-3">
+        <p class="font-hand text-2xl sm:text-3xl text-[#D48C8A]">Warm &amp; Soft-Spoken Vibe</p>
+        <h2 class="font-serif text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight text-charcoal leading-tight">
+          Happy New Year, <span class="italic bg-gradient-to-r from-[#D48C8A] to-[#6E89BD] bg-clip-text text-transparent">2027</span>
+        </h2>
+        <p class="text-sm sm:text-base text-charcoal/70 max-w-md mx-auto leading-relaxed">
+          Semoga awal tahun ini datang dengan tenang—sehangat pagi Minggu, selembut lagu akustik favoritmu, dan tanpa terburu-buru.
+        </p>
+      </div>
+
+      <!-- Aesthetic Flip-Clock Countdown -->
+      <div class="glass-card rounded-3xl p-5 sm:p-7 space-y-5">
+        <div class="flex items-center justify-between text-[11px] sm:text-xs font-medium tracking-wider uppercase text-charcoal/55 px-1">
+          <span id="countdown-status">Menuju 1 Januari 2027 · 00:00 WIB</span>
+          <span class="text-[#6E89BD]">Rose Quartz &amp; Serenity</span>
+        </div>
+
+        <div class="grid grid-cols-4 gap-2.5 sm:gap-4" id="flip-clock" role="timer" aria-live="polite">
+          <div class="space-y-2">
+            <div class="flip-digit rounded-2xl py-3 sm:py-4 font-serif text-2xl sm:text-4xl font-semibold text-charcoal" id="cd-days">00</div>
+            <div class="text-[10px] sm:text-xs uppercase tracking-widest text-charcoal/55 font-medium">Hari</div>
+          </div>
+          <div class="space-y-2">
+            <div class="flip-digit rounded-2xl py-3 sm:py-4 font-serif text-2xl sm:text-4xl font-semibold text-charcoal" id="cd-hours">00</div>
+            <div class="text-[10px] sm:text-xs uppercase tracking-widest text-charcoal/55 font-medium">Jam</div>
+          </div>
+          <div class="space-y-2">
+            <div class="flip-digit rounded-2xl py-3 sm:py-4 font-serif text-2xl sm:text-4xl font-semibold text-charcoal" id="cd-minutes">00</div>
+            <div class="text-[10px] sm:text-xs uppercase tracking-widest text-charcoal/55 font-medium">Menit</div>
+          </div>
+          <div class="space-y-2">
+            <div class="flip-digit rounded-2xl py-3 sm:py-4 font-serif text-2xl sm:text-4xl font-semibold text-charcoal" id="cd-seconds">00</div>
+            <div class="text-[10px] sm:text-xs uppercase tracking-widest text-charcoal/55 font-medium">Detik</div>
+          </div>
+        </div>
+
+        <div class="pt-1 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <button
+            id="celebrate-btn"
+            type="button"
+            class="w-full sm:w-auto px-6 py-3 rounded-full bg-gradient-to-r from-[#E6B2B1] to-[#92A8D1] text-white font-semibold text-sm shadow-md hover:shadow-lg hover:brightness-105 active:scale-95 transition cursor-pointer"
+          >
+            Rayakan Sekarang ✨
+          </button>
+          <a
+            href="#secret-envelope"
+            class="w-full sm:w-auto px-6 py-3 rounded-full bg-white/80 hover:bg-white border border-serenity/30 text-charcoal/80 font-medium text-sm transition text-center"
+          >
+            Buka Surat Kecil
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Acoustic Mood Corner (Joshua Vibe) -->
+    <section class="space-y-4">
+      <div class="flex items-center justify-between px-1">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.2em] text-[#6E89BD] font-semibold">Acoustic Mood Corner</p>
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal">Joshua Vibe · 2 MINUS 1</h2>
+        </div>
+        <button
+          id="toggle-link-editor"
+          type="button"
+          class="text-xs font-medium text-charcoal/60 hover:text-charcoal underline underline-offset-4 cursor-pointer"
+        >
+          Ganti Link YT
+        </button>
+      </div>
+
+      <div class="glass-card rounded-3xl p-4 sm:p-5 space-y-4">
+        <!-- Cozy Vinyl Strip -->
+        <div class="flex items-center gap-4 px-2 py-1">
+          <div id="vinyl-disc" class="w-12 h-12 rounded-full vinyl-spin vinyl-paused shrink-0 bg-gradient-to-tr from-[#3B373B] via-[#504B50] to-[#2F2B2F] flex items-center justify-center border-2 border-white shadow">
+            <div class="w-5 h-5 rounded-full bg-gradient-to-br from-rosequartz to-serenity flex items-center justify-center">
+              <div class="w-1.5 h-1.5 rounded-full bg-cream"></div>
+            </div>
+          </div>
+          <div class="min-w-0 flex-1">
+            <p class="font-serif text-base sm:text-lg font-semibold text-charcoal truncate">SEVENTEEN - 2 MINUS 1</p>
+            <p class="text-xs text-charcoal/60 truncate" id="player-status-label">Siap diputar · Joshua &amp; Vernon Acoustic Mood</p>
+          </div>
+          <button
+            id="card-play-toggle"
+            type="button"
+            class="px-4 py-2 rounded-full bg-charcoal text-cream text-xs font-medium hover:bg-charcoal/90 active:scale-95 transition cursor-pointer shrink-0"
+          >
+            Play
+          </button>
+        </div>
+
+        <!-- Responsive 16:9 YouTube Embed Container -->
+        <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-charcoal shadow-inner border border-white/70">
+          <div id="yt-player" class="w-full h-full"></div>
+        </div>
+
+        <!-- Optional Custom YouTube Link Switcher -->
+        <div id="yt-editor" class="hidden pt-1 space-y-2">
+          <label for="yt-url-input" class="block text-xs font-medium text-charcoal/70">
+            Tempel link YouTube lain (cover Joshua atau lagu akustik favoritmu):
+          </label>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input
+              id="yt-url-input"
+              type="url"
+              placeholder="https://youtu.be/U0RpK-uJ7FE"
+              class="flex-1 px-4 py-2.5 rounded-xl bg-white/90 border border-serenity/35 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-serenity/50"
+            />
+            <button
+              id="save-yt-btn"
+              type="button"
+              class="px-5 py-2.5 rounded-xl bg-serenity text-white text-xs sm:text-sm font-semibold hover:brightness-105 active:scale-95 transition cursor-pointer"
+            >
+              Terapkan &amp; Putar
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Secret Envelope ("A Note from Me") -->
+    <section id="secret-envelope" class="space-y-4">
+      <div class="text-center space-y-1">
+        <p class="text-[11px] uppercase tracking-[0.2em] text-[#D48C8A] font-semibold">A Note from Me</p>
+        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal">Amplop Kecil untuk 2027</h2>
+        <p class="text-xs sm:text-sm text-charcoal/65">Ketuk segel pada amplop untuk membuka pesannya.</p>
+      </div>
+
+      <div class="glass-card rounded-3xl p-5 sm:p-8 flex flex-col items-center space-y-6">
+        <!-- Interactive Sealed Envelope -->
+        <div
+          id="envelope-box"
+          class="relative w-full max-w-md h-48 sm:h-52 cursor-pointer select-none"
+          role="button"
+          tabindex="0"
+          aria-label="Buka amplop pesan Tahun Baru 2027"
+        >
+          <!-- Envelope Back -->
+          <div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-[#F4E4E4] to-[#E6EDF7] border border-white shadow-md overflow-hidden">
+            <div class="absolute inset-x-0 bottom-0 h-24 bg-white/45 rounded-b-2xl"></div>
+          </div>
+
+          <!-- Inner Letter Peek -->
+          <div class="absolute inset-x-5 top-5 bottom-4 rounded-xl bg-cream border border-rosequartz/30 shadow-sm flex flex-col items-center justify-center px-4 text-center">
+            <span class="text-xs uppercase tracking-[0.2em] text-charcoal/45 font-medium">For You</span>
+            <p class="font-hand text-2xl sm:text-3xl text-[#6E89BD] mt-1">Sunday Morning in 2027</p>
+          </div>
+
+          <!-- Envelope Top Flap -->
+          <div
+            class="envelope-flap absolute inset-x-0 top-0 h-28 rounded-t-2xl overflow-hidden"
+            style="clip-path: polygon(0 0, 100% 0, 50% 100%); background: linear-gradient(180deg, #F7CAC9 0%, #E8B8C0 100%); opacity: 0.92;"
+          ></div>
+
+          <!-- Wax Seal Button -->
+          <div
+            class="envelope-seal absolute left-1/2 top-[56%] -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-gradient-to-br from-[#92A8D1] to-[#6E89BD] text-white shadow-lg border-2 border-white/90 flex items-center justify-center font-serif text-lg"
+            title="Klik untuk membuka"
+          >
+            ♥
+          </div>
+        </div>
+
+        <!-- Revealed Typewriter Letter -->
+        <div id="letter-container" class="hidden w-full max-w-lg rounded-2xl bg-cream/95 border border-rosequartz/40 p-6 sm:p-7 shadow-inner space-y-5">
+          <div class="flex items-center justify-between border-b border-serenity/20 pb-3">
+            <span class="font-serif italic text-sm text-[#6E89BD]">Jakarta, Awal 2027</span>
+            <span class="text-[11px] uppercase tracking-widest text-charcoal/45">Personal Note</span>
+          </div>
+
+          <p class="text-sm sm:text-base leading-relaxed text-charcoal/90 font-normal min-h-[120px]">
+            <span id="typewriter-text"></span><span id="typewriter-cursor" class="type-cursor"></span>
+          </p>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <span class="font-hand text-xl text-charcoal/70">— Someone glad to know you</span>
+            <button
+              id="replay-typewriter-btn"
+              type="button"
+              class="text-xs font-medium px-3.5 py-1.5 rounded-full bg-rosequartz/30 hover:bg-rosequartz/50 text-charcoal transition cursor-pointer"
+            >
+              Ulangi Efek Ketik ↺
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 2027 Mini Bucket List Claimable Coupons -->
+    <section class="space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 px-1">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.2em] text-[#6E89BD] font-semibold">2027 Mini Bucket List</p>
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal">Kupon Kecil Buat Kamu</h2>
+        </div>
+        <div class="inline-flex items-center gap-2 self-start sm:self-auto px-3.5 py-1.5 rounded-full glass-card text-xs font-semibold text-charcoal/80">
+          <span class="w-2 h-2 rounded-full bg-serenity"></span>
+          <span id="coupon-counter">0 / 4 kupon diklaim</span>
+        </div>
+      </div>
+
+      <p class="text-xs sm:text-sm text-charcoal/65 px-1">
+        Klik <strong>Klaim Kupon</strong> untuk langsung menyimpan stempelnya sekaligus mengirim klaim kupon tersebut ke WhatsApp.
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="coupons-grid">
+        <!-- Rendered dynamically by JavaScript -->
+      </div>
+    </section>
+
+    <!-- 5. Gentle WhatsApp Reply Footer -->
+    <footer class="pt-4">
+      <div class="glass-card rounded-3xl p-6 sm:p-8 text-center space-y-5">
+        <p class="font-serif italic text-lg sm:text-xl text-charcoal/85">
+          "Semoga langkahmu selalu ringan di 2027."
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <button
+            id="whatsapp-reply-btn"
+            type="button"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-[#92A8D1] to-[#7C96C7] text-white font-semibold text-sm shadow-md hover:shadow-lg hover:brightness-105 active:scale-95 transition cursor-pointer"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+              <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.46 0 .1 5.36.1 11.96c0 2.1.55 4.16 1.6 5.97L0 24l6.24-1.64a11.94 11.94 0 005.82 1.49h.01c6.6 0 11.96-5.36 11.96-11.96 0-3.2-1.25-6.2-3.51-8.41zm-8.46 18.35h-.01a9.9 9.9 0 01-5.05-1.38l-.36-.21-3.7.97.99-3.61-.24-.37a9.9 9.9 0 01-1.52-5.27c0-5.47 4.45-9.92 9.93-9.92 2.65 0 5.14 1.03 7.01 2.91a9.86 9.86 0 012.91 7.01c0 5.47-4.46 9.92-9.96 9.92zm5.44-7.43c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49 0 1.47 1.07 2.89 1.22 3.09.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+            </svg>
+            Balas lewat WhatsApp
+          </button>
+
+          <button
+            id="copy-only-btn"
+            type="button"
+            class="w-full sm:w-auto px-5 py-3 rounded-full bg-white/80 hover:bg-white border border-rosequartz/50 text-charcoal/80 text-sm font-medium transition cursor-pointer"
+          >
+            Salin Pesan Balasan
+          </button>
+        </div>
+
+        <p class="text-[11px] text-charcoal/45 pt-1">
+          Made gently for Sunday Morning in 2027 · Rose Quartz &amp; Serenity
+        </p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Floating Mini Player Pill (Bottom Right) -->
+  <div
+    id="mini-player-pill"
+    class="fixed bottom-5 right-5 z-40 glass-card rounded-full pl-2 pr-3 py-1.5 flex items-center gap-2 border border-white shadow-lg"
+  >
+    <div id="mini-vinyl" class="w-8 h-8 rounded-full vinyl-spin vinyl-paused bg-gradient-to-tr from-[#3B373B] to-[#555055] flex items-center justify-center shrink-0">
+      <div class="w-3 h-3 rounded-full bg-rosequartz"></div>
+    </div>
+    <span class="hidden sm:inline text-xs font-medium text-charcoal/80 max-w-[92px] truncate">2 MINUS 1</span>
+    <button
+      id="mini-play-btn"
+      type="button"
+      class="w-7 h-7 rounded-full bg-serenity/20 hover:bg-serenity/35 text-[#4E699A] flex items-center justify-center text-xs transition cursor-pointer"
+      title="Play / Pause"
+      aria-label="Play or pause music"
+    >
+      ▶
+    </button>
+    <button
+      id="mini-mute-btn"
+      type="button"
+      class="w-7 h-7 rounded-full bg-rosequartz/25 hover:bg-rosequartz/45 text-[#9A5250] flex items-center justify-center text-xs transition cursor-pointer"
+      title="Mute / Unmute"
+      aria-label="Mute or unmute music"
+    >
+      🔊
+    </button>
+  </div>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    class="fixed bottom-20 left-1/2 -translate-x-1/2 translate-y-12 opacity-0 pointer-events-none z-50 px-5 py-2.5 rounded-full bg-charcoal text-cream text-xs sm:text-sm font-medium shadow-xl whitespace-nowrap"
+    role="status"
+    aria-live="polite"
+  >
+    Pesan balasan sudah disalin ✨
+  </div>
+
+  <!-- YouTube IFrame API -->
+  <script src="https://www.youtube.com/iframe_api"></script>
+
+  <script>
+    // Target WhatsApp number (Indonesian format without +)
+    const WHATSAPP_NUMBER = '6282354537335';
+
+    // =========================================================
+    // 1. Ambient Floating Sparkles & Petals Background
+    // =========================================================
+    function initAmbientParticles() {
+      const layer = document.getElementById('ambient-layer');
+      const colors = ['#F7CAC9', '#92A8D1', '#E8D5B7', '#FFFFFF'];
+      const count = 22;
+
+      for (let i = 0; i < count; i++) {
+        const dot = document.createElement('span');
+        dot.className = 'floating-particle';
+        const size = Math.random() * 10 + 5;
+        dot.style.width = `${size}px`;
+        dot.style.height = `${size * (Math.random() > 0.5 ? 1 : 0.7)}px`;
+        dot.style.left = `${Math.random() * 100}%`;
+        dot.style.background = colors[i % colors.length];
+        dot.style.animationDuration = `${Math.random() * 10 + 12}s`;
+        dot.style.animationDelay = `${Math.random() * 12}s`;
+        layer.appendChild(dot);
+      }
+    }
+
+    // =========================================================
+    // 2. Pastel Confetti Celebration Canvas
+    // =========================================================
+    const confettiCanvas = document.getElementById('confetti-canvas');
+    const ctx = confettiCanvas.getContext('2d');
+    let confettiPieces = [];
+    let confettiAnimId = null;
+
+    function resizeConfettiCanvas() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+
+    window.addEventListener('resize', resizeConfettiCanvas);
+    resizeConfettiCanvas();
+
+    function launchConfetti(amount = 90) {
+      const palette = ['#F7CAC9', '#92A8D1', '#E8D5B7', '#F4B6C2', '#B5C7E8', '#FFF4DC'];
+      for (let i = 0; i < amount; i++) {
+        confettiPieces.push({
+          x: Math.random() * confettiCanvas.width,
+          y: -15 - Math.random() * 80,
+          w: Math.random() * 8 + 5,
+          h: Math.random() * 6 + 4,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          vx: (Math.random() - 0.5) * 3.5,
+          vy: Math.random() * 3.2 + 2.2,
+          angle: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.14,
+          opacity: 1
+        });
+      }
+      if (!confettiAnimId) animateConfetti();
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+
+      confettiPieces.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.angle += p.spin;
+        if (p.y > confettiCanvas.height * 0.78) p.opacity -= 0.02;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.angle);
+        ctx.globalAlpha = Math.max(0, p.opacity);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      });
+
+      confettiPieces = confettiPieces.filter((p) => p.opacity > 0 && p.y < confettiCanvas.height + 20);
+
+      if (confettiPieces.length > 0) {
+        confettiAnimId = requestAnimationFrame(animateConfetti);
+      } else {
+        confettiAnimId = null;
+        ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      }
+    }
+
+    // =========================================================
+    // 3. YouTube IFrame API & Welcome Gate Autoplay
+    // =========================================================
+    let ytPlayer = null;
+    let ytReady = false;
+    let pendingAutoplay = false;
+    let isPlaying = false;
+    let isMuted = false;
+    let currentVideoId = 'U0RpK-uJ7FE';
+
+    const welcomeGate = document.getElementById('welcome-gate');
+    const openGateBtn = document.getElementById('open-gate-btn');
+    const openSilentBtn = document.getElementById('open-silent-btn');
+    const vinylDisc = document.getElementById('vinyl-disc');
+    const miniVinyl = document.getElementById('mini-vinyl');
+    const statusLabel = document.getElementById('player-status-label');
+    const cardPlayToggle = document.getElementById('card-play-toggle');
+    const miniPlayBtn = document.getElementById('mini-play-btn');
+    const miniMuteBtn = document.getElementById('mini-mute-btn');
+
+    function syncPlayerUI() {
+      if (isPlaying) {
+        vinylDisc.classList.remove('vinyl-paused');
+        miniVinyl.classList.remove('vinyl-paused');
+        cardPlayToggle.textContent = 'Pause';
+        miniPlayBtn.textContent = '❚❚';
+        statusLabel.textContent = isMuted ? 'Diputar (hening) · 2 MINUS 1' : 'Sedang diputar · Joshua Vibe';
+      } else {
+        vinylDisc.classList.add('vinyl-paused');
+        miniVinyl.classList.add('vinyl-paused');
+        cardPlayToggle.textContent = 'Play';
+        miniPlayBtn.textContent = '▶';
+        statusLabel.textContent = 'Dijeda · Ketuk Play untuk memutar';
+      }
+      miniMuteBtn.textContent = isMuted ? '🔇' : '🔊';
+    }
+
+    window.onYouTubeIframeAPIReady = function () {
+      ytPlayer = new YT.Player('yt-player', {
+        videoId: currentVideoId,
+        playerVars: {
+          autoplay: 0,
+          playsinline: 1,
+          enablejsapi: 1,
+          rel: 0,
+          modestbranding: 1
+        },
+        events: {
+          onReady: () => {
+            ytReady = true;
+            if (pendingAutoplay) {
+              pendingAutoplay = false;
+              ytPlayer.unMute();
+              ytPlayer.playVideo();
+            }
+          },
+          onStateChange: (event) => {
+            if (event.data === YT.PlayerState.PLAYING) {
+              isPlaying = true;
+              isMuted = ytPlayer.isMuted();
+              syncPlayerUI();
+            } else if (
+              event.data === YT.PlayerState.PAUSED ||
+              event.data === YT.PlayerState.ENDED
+            ) {
+              isPlaying = false;
+              syncPlayerUI();
+            }
+          }
+        }
+      });
+    };
+
+    function playVideoWithSound() {
+      if (ytReady && ytPlayer && typeof ytPlayer.playVideo === 'function') {
+        ytPlayer.unMute();
+        isMuted = false;
+        ytPlayer.playVideo();
+      } else {
+        pendingAutoplay = true;
+      }
+    }
+
+    function togglePlay() {
+      if (!ytReady || !ytPlayer) return;
+      if (isPlaying) {
+        ytPlayer.pauseVideo();
+      } else {
+        ytPlayer.playVideo();
+      }
+    }
+
+    function toggleMute() {
+      if (!ytReady || !ytPlayer) return;
+      if (ytPlayer.isMuted()) {
+        ytPlayer.unMute();
+        isMuted = false;
+      } else {
+        ytPlayer.mute();
+        isMuted = true;
+      }
+      syncPlayerUI();
+    }
+
+    openGateBtn.addEventListener('click', () => {
+      welcomeGate.classList.add('gate-hidden');
+      launchConfetti(95);
+      playVideoWithSound();
+      showToast('Selamat datang di 2027 ✨');
+    });
+
+    openSilentBtn.addEventListener('click', () => {
+      welcomeGate.classList.add('gate-hidden');
+      launchConfetti(55);
+    });
+
+    cardPlayToggle.addEventListener('click', togglePlay);
+    miniPlayBtn.addEventListener('click', togglePlay);
+    miniMuteBtn.addEventListener('click', toggleMute);
+
+    // Custom YouTube Link Switcher
+    const toggleLinkEditor = document.getElementById('toggle-link-editor');
+    const ytEditor = document.getElementById('yt-editor');
+    const ytUrlInput = document.getElementById('yt-url-input');
+    const saveYtBtn = document.getElementById('save-yt-btn');
+
+    function extractYouTubeId(url) {
+      if (!url) return null;
+      const patterns = [
+        /(?:youtube\.com\/watch\?v=)([a-zA-Z0-9_-]{11})/,
+        /(?:youtu\.be\/)([a-zA-Z0-9_-]{11})/,
+        /(?:youtube\.com\/embed\/)([a-zA-Z0-9_-]{11})/,
+        /(?:youtube\.com\/shorts\/)([a-zA-Z0-9_-]{11})/
+      ];
+      for (const pattern of patterns) {
+        const match = url.match(pattern);
+        if (match && match[1]) return match[1];
+      }
+      return null;
+    }
+
+    toggleLinkEditor.addEventListener('click', () => {
+      ytEditor.classList.toggle('hidden');
+    });
+
+    saveYtBtn.addEventListener('click', () => {
+      const parsedId = extractYouTubeId(ytUrlInput.value.trim());
+      if (!parsedId) {
+        showToast('Link YouTube belum valid, coba cek lagi ya.');
+        return;
+      }
+      currentVideoId = parsedId;
+      if (ytReady && ytPlayer) {
+        ytPlayer.loadVideoById(currentVideoId);
+        ytPlayer.unMute();
+        isMuted = false;
+      }
+      ytEditor.classList.add('hidden');
+      showToast('Lagu YouTube berhasil diperbarui ♫');
+    });
+
+    // =========================================================
+    // 4. Countdown / Flip-Clock to January 1, 2027 00:00 WIB
+    // =========================================================
+    const targetDate = new Date('2027-01-01T00:00:00+07:00').getTime();
+    let hasCelebratedAuto = false;
+
+    const cdDays = document.getElementById('cd-days');
+    const cdHours = document.getElementById('cd-hours');
+    const cdMinutes = document.getElementById('cd-minutes');
+    const cdSeconds = document.getElementById('cd-seconds');
+    const cdStatus = document.getElementById('countdown-status');
+
+    function pad(num) {
+      return String(num).padStart(2, '0');
+    }
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = targetDate - now;
+
+      if (diff <= 0) {
+        cdDays.textContent = '00';
+        cdHours.textContent = '00';
+        cdMinutes.textContent = '00';
+        cdSeconds.textContent = '00';
+        cdStatus.textContent = 'Selamat Datang di Tahun 2027 ✨';
+
+        if (!hasCelebratedAuto) {
+          hasCelebratedAuto = true;
+          launchConfetti(110);
+        }
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      cdDays.textContent = pad(days);
+      cdHours.textContent = pad(hours);
+      cdMinutes.textContent = pad(minutes);
+      cdSeconds.textContent = pad(seconds);
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    document.getElementById('celebrate-btn').addEventListener('click', () => {
+      launchConfetti(110);
+      showToast('Selamat Tahun Baru 2027 ✨');
+    });
+
+    // =========================================================
+    // 5. Secret Envelope & Typewriter Letter
+    // =========================================================
+    const letterMessage =
+      'Selamat Tahun Baru 2027! Kalau kata orang, awal tahun itu tentang resolusi besar. Tapi buatku, harapanku sederhana: semoga di 2027 ini kamu selalu punya cukup waktu buat istirahat, cukup alasan buat tersenyum, dan hari-hari yang sehangat Sunday Morning. Thank you for being the highlight of my late 2026.';
+
+    const envelopeBox = document.getElementById('envelope-box');
+    const letterContainer = document.getElementById('letter-container');
+    const typewriterText = document.getElementById('typewriter-text');
+    const typewriterCursor = document.getElementById('typewriter-cursor');
+    const replayBtn = document.getElementById('replay-typewriter-btn');
+
+    let isEnvelopeOpen = false;
+    let typeTimer = null;
+
+    function spawnEnvelopeBurst() {
+      const rect = envelopeBox.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+      const symbols = ['✨', '♥', '✦', '♡'];
+      const colors = ['#D48C8A', '#6E89BD', '#E8D5B7'];
+
+      for (let i = 0; i < 14; i++) {
+        const el = document.createElement('span');
+        el.className = 'burst-item text-base sm:text-lg';
+        el.textContent = symbols[i % symbols.length];
+        el.style.color = colors[i % colors.length];
+        el.style.left = `${centerX}px`;
+        el.style.top = `${centerY}px`;
+        const angle = (Math.PI * 2 * i) / 14;
+        const distance = 65 + Math.random() * 70;
+        el.style.setProperty('--tx', `${Math.cos(angle) * distance}px`);
+        el.style.setProperty('--ty', `${Math.sin(angle) * distance - 35}px`);
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1700);
+      }
+    }
+
+    function runTypewriter() {
+      clearInterval(typeTimer);
+      typewriterText.textContent = '';
+      typewriterCursor.style.display = 'inline-block';
+      let idx = 0;
+
+      typeTimer = setInterval(() => {
+        if (idx < letterMessage.length) {
+          typewriterText.textContent += letterMessage.charAt(idx);
+          idx++;
+        } else {
+          clearInterval(typeTimer);
+        }
+      }, 32);
+    }
+
+    function openEnvelope() {
+      if (!isEnvelopeOpen) {
+        isEnvelopeOpen = true;
+        envelopeBox.classList.add('envelope-open');
+        spawnEnvelopeBurst();
+        setTimeout(() => {
+          letterContainer.classList.remove('hidden');
+          runTypewriter();
+        }, 420);
+      } else {
+        spawnEnvelopeBurst();
+      }
+    }
+
+    envelopeBox.addEventListener('click', openEnvelope);
+    envelopeBox.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openEnvelope();
+      }
+    });
+
+    replayBtn.addEventListener('click', runTypewriter);
+
+    // =========================================================
+    // 6. 4 Claimable 2027 Coupons (localStorage + WhatsApp)
+    // =========================================================
+    const STORAGE_KEY = 'sunday_morning_2027_coupons_v3';
+
+    const couponsData = [
+      {
+        id: 'coffee-matcha',
+        title: '1x Traktir Kopi / Matcha',
+        desc: 'Buat nemenin hari yang sibuk atau sekadar ngobrol santai.',
+        icon: '☕'
+      },
+      {
+        id: 'listen-story',
+        title: '1x Dengerin Cerita Capeknya',
+        desc: 'Kapan pun kamu butuh tempat cerita yang aman dan tenang.',
+        icon: '🎧'
+      },
+      {
+        id: 'evening-walk',
+        title: '1x Jalan Sore Santai',
+        desc: 'Nggak perlu buru-buru, cukup cari udara segar bareng.',
+        icon: '🌅'
+      },
+      {
+        id: 'playlist-request',
+        title: '1x Nonton / Playlist Bareng',
+        desc: 'Biar aku siapin tontonan atau lagu yang pas buat mood kamu.',
+        icon: '🎵'
+      }
+    ];
+
+    function loadClaimedCoupons() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        return Array.isArray(saved) ? saved : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveClaimedCoupons(ids) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(ids));
+      } catch (e) {
+        // Ignore storage errors in restricted contexts
+      }
+    }
+
+    function openCouponWhatsApp(couponTitle) {
+      const message = `Hai! Aku mau klaim kupon Tahun Baru 2027 ini ya: ${couponTitle} ✨`;
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    function renderCoupons() {
+      const grid = document.getElementById('coupons-grid');
+      const counter = document.getElementById('coupon-counter');
+      const claimed = loadClaimedCoupons();
+
+      counter.textContent = `${claimed.length} / ${couponsData.length} kupon diklaim`;
+      grid.innerHTML = '';
+
+      couponsData.forEach((coupon) => {
+        const isClaimed = claimed.includes(coupon.id);
+        const card = document.createElement('article');
+        card.className = `coupon-card glass-card rounded-2xl p-5 flex flex-col justify-between gap-4 border ${
+          isClaimed ? 'claimed' : 'border-dashed border-rosequartz/70'
+        }`;
+
+        card.innerHTML = `
+          ${
+            isClaimed
+              ? `<span class="stamp-badge absolute top-3 right-3 px-2.5 py-1 rounded-md border-2 border-[#6E89BD] text-[#6E89BD] font-bold text-[10px] tracking-widest uppercase bg-white/85 pointer-events-none">CLAIMED ✓</span>`
+              : ''
+          }
+          <div class="space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <span class="w-10 h-10 rounded-2xl bg-white/85 flex items-center justify-center text-lg shadow-sm border border-serenity/20">
+                ${coupon.icon}
+              </span>
+              ${
+                !isClaimed
+                  ? `<span class="text-[10px] uppercase tracking-widest font-semibold px-2.5 py-1 rounded-full bg-rosequartz/30 text-[#A85F5D]">Tersedia</span>`
+                  : ''
+              }
+            </div>
+            <h3 class="font-serif text-lg font-semibold text-charcoal pt-1">${coupon.title}</h3>
+            <p class="text-xs sm:text-sm text-charcoal/65 leading-relaxed">${coupon.desc}</p>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <button
+              type="button"
+              data-action="claim"
+              class="w-full py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold transition active:scale-95 cursor-pointer ${
+                isClaimed
+                  ? 'bg-white/75 text-[#4E699A] border border-serenity/35'
+                  : 'bg-charcoal text-cream hover:bg-charcoal/90 shadow-sm'
+              }"
+            >
+              ${isClaimed ? 'Sudah Diklaim ✓' : 'Klaim Kupon'}
+            </button>
+            ${
+              isClaimed
+                ? `<button
+                    type="button"
+                    data-action="resend"
+                    class="w-full py-1.5 px-3 rounded-lg bg-serenity/20 hover:bg-serenity/35 text-[#4E699A] text-[11px] font-semibold transition cursor-pointer"
+                  >
+                    Kirim Ulang ke WA ↗
+                  </button>`
+                : ''
+            }
+          </div>
+        `;
+
+        const claimBtn = card.querySelector('[data-action="claim"]');
+        claimBtn.addEventListener('click', () => handleCouponClick(coupon.id, coupon.title));
+
+        const resendBtn = card.querySelector('[data-action="resend"]');
+        if (resendBtn) {
+          resendBtn.addEventListener('click', () => {
+            showToast('Membuka ulang WhatsApp...');
+            openCouponWhatsApp(coupon.title);
+          });
+        }
+
+        grid.appendChild(card);
+      });
+    }
+
+    function handleCouponClick(id, title) {
+      const claimed = loadClaimedCoupons();
+      if (!claimed.includes(id)) {
+        claimed.push(id);
+        saveClaimedCoupons(claimed);
+        launchConfetti(45);
+        showToast('Kupon diklaim! Membuka WhatsApp...');
+        renderCoupons();
+        openCouponWhatsApp(title);
+      } else {
+        saveClaimedCoupons(claimed.filter((item) => item !== id));
+        showToast('Status kupon dikembalikan.');
+        renderCoupons();
+      }
+    }
+
+    // =========================================================
+    // 7. Gentle WhatsApp Reply & Copy Clipboard Fallback
+    // =========================================================
+    const replyMessage = 'Makasih ya ucapannya, 2027 harus lebih seru!';
+    const toastEl = document.getElementById('toast');
+    let toastTimeout = null;
+
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.remove('translate-y-12', 'opacity-0');
+      toastEl.classList.add('translate-y-0', 'opacity-100');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toastEl.classList.add('translate-y-12', 'opacity-0');
+        toastEl.classList.remove('translate-y-0', 'opacity-100');
+      }, 2800);
+    }
+
+    function copyTextFallback(text) {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      tempInput.style.position = 'fixed';
+      tempInput.style.left = '-9999px';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast('Pesan balasan sudah disalin ✨');
+      } catch (e) {
+        showToast('Gagal menyalin pesan.');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    document.getElementById('copy-only-btn').addEventListener('click', () => {
+      copyTextFallback(replyMessage);
+    });
+
+    document.getElementById('whatsapp-reply-btn').addEventListener('click', () => {
+      copyTextFallback(replyMessage);
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(replyMessage)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    });
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      initAmbientParticles();
+      renderCoupons();
+      syncPlayerUI();
+    });
+  </script>
+</body>
+</html>
